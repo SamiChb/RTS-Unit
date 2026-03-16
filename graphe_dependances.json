@@ -1,0 +1,21 @@
+{
+  "MavenWrapperDownloader.java": [
+    "FileOutputStream",
+    "Properties",
+    "File",
+    "FileInputStream",
+    "Authenticator",
+    "URL",
+    "PasswordAuthentication"
+  ],
+  "GildedRoseTest.java": [
+    "Item",
+    "GildedRose"
+  ],
+  "Item.java": [],
+  "TexttestFixture.java": [
+    "Item",
+    "GildedRose"
+  ],
+  "GildedRose.java": []
+}
