@@ -33,7 +33,7 @@ public class GitChangeTracker {
             String line;
 
             while ((line = reader.readLine()) != null) {
-                // On ignore ce qui n'est pas du code Java (optionnel mais recommandé)
+                // On ignore ce qui n'est pas du code Java
                 if (!line.endsWith(".java")) {
                     continue;
                 }
@@ -42,7 +42,7 @@ public class GitChangeTracker {
                 String[] parts = line.split("\\s+");
                 if (parts.length >= 2) {
                     String status = parts[0];
-                    String filepath = parts[1]; // Vous pouvez extraire juste le nom du fichier si besoin
+                    String filepath = parts[1];
 
                     switch (status.charAt(0)) {
                         case 'M':

@@ -11,15 +11,13 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Stream;
 
 public class Main2 {
 
     public static void main(String[] args) throws IOException {
-        String projectPath = "/chemin/vers/votre/projet/cible"; // À adapter
+        String projectPath = "C:\\Users\\narga\\Desktop\\ProjetS2\\extraction based rts\\apachelang\\commons-lang"; // À adapter
         String jsonFilePath = "graphe_dependances.json";
 
         Map<String, Set<String>> graph;
@@ -63,7 +61,43 @@ public class Main2 {
 
             System.out.println("\n=> Tests à lancer par Maven : ");
             testsToRun.forEach(System.out::println);
+            // ==========================================
+            // ÉTAPE 3.5 : LANCER MAVEN AUTOMATIQUEMENT
+            // ==========================================
+            if (!testsToRun.isEmpty()) {
+                System.out.println("\nLancement automatique de Maven...");
 
+                // 1. Formater les noms pour Maven (enlever ".java" et joindre avec des virgules)
+                List<String> mavenTestNames = new ArrayList<>();
+                for (String testPath : testsToRun) {
+
+                    String testName = Paths.get(testPath).getFileName().toString().replace(".java", "");
+                    mavenTestNames.add(testName);
+                }
+                String testArg = String.join(",", mavenTestNames);
+
+                // 2. Préparer la commande
+                String mvnCommand = System.getProperty("os.name").toLowerCase().contains("win") ? "mvn.cmd" : "mvn";
+
+                try {
+                    ProcessBuilder mavenBuilder = new ProcessBuilder(mvnCommand, "test", "-Dtest=" + testArg);
+                    mavenBuilder.directory(new File(projectPath));
+
+                    // Cette ligne permet d'afficher la sortie de Maven directement dans votre console Java
+                    mavenBuilder.inheritIO();
+
+                    Process mavenProcess = mavenBuilder.start();
+                    int exitCode = mavenProcess.waitFor();
+
+                    if (exitCode == 0) {
+                        System.out.println("Les tests sélectionnés sont passés avec succès !");
+                    } else {
+                        System.err.println("Au moins un test a échoué !");
+                    }
+                } catch (Exception e) {
+                    System.err.println("Erreur lors du lancement de Maven : " + e.getMessage());
+                }
+            }
             // ==========================================
             // ÉTAPE 4 : METTRE À JOUR LE GRAPHE
             // ==========================================
@@ -83,12 +117,8 @@ public class Main2 {
         System.out.println("Graphe sauvegardé avec succès pour le prochain commit !");
     }
 
-    /**
-     * Construit le graphe de dépendances complet depuis zéro (Phase d'initialisation).
-     * @param projectPath Le chemin racine du projet à analyser.
-     * @return Le graphe de dépendances sous forme de Map.
-     */
-    private static Map<String, Set<String>> buildFullGraph(String projectPath) {
+
+    public static Map<String, Set<String>> buildFullGraph(String projectPath) {
         Map<String, Set<String>> dependencyGraph = new HashMap<>();
 
         System.out.println("Parcours de tous les fichiers du projet : " + projectPath);

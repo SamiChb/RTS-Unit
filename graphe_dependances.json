@@ -17,5 +17,10 @@
     "Item",
     "GildedRose"
   ],
-  "GildedRose.java": []
+  "GildedRose.java": [],
+  "src/main/java/com/gildedrose/GildedRose.java": [],
+  "src/main/java/com/gildedrose/Generic.java": [],
+  "src/test/java/com/gildedrose/GenericTest.java": [
+    "Generic"
+  ]
 }
